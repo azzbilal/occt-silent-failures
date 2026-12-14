@@ -1,0 +1,78 @@
+variants: 1081
+
+| part | variants | ok (OCCT reported success) | OCCT reported failure | selector failed (harness) | timeout/crash | hard silent | bc fail (ok rows) | bc only |
+|---|---|---|---|---|---|---|---|---|
+| manifold | 427 | 426 | 1 | 0 | 0 | 28 | 425 | 398 |
+| pump_housing | 349 | 228 | 110 | 8 | 3 | 4 | 228 | 224 |
+| bracket | 305 | 283 | 22 | 0 | 0 | 0 | 12 | 12 |
+
+Hard silent failures by signal (a variant can show several):
+| part | invalid | wrong solid count | volume > 0.1% | op volume out of bounds | feature check (seat / ball) |
+|---|---|---|---|---|---|
+| manifold | 12 | 3 | 16 | 5 | 13 |
+| pump_housing | 3 | 0 | 1 | 3 | 0 |
+| bracket | 0 | 0 | 0 | 0 | 0 |
+
+By family (families with any hard silent failure, reported failure or exception):
+| part | family | variants | hard silent | reported failure | exception/timeout | bc fail |
+|---|---|---|---|---|---|---|
+| manifold | A_equal_dia | 19 | 4 | 0 | 0 | 19 |
+| manifold | A_equal_dia_axis_offset | 19 | 3 | 1 | 0 | 18 |
+| manifold | A_equal_dia_jitter_1e-5 | 10 | 4 | 0 | 0 | 10 |
+| manifold | R_tip_on_drain | 19 | 1 | 0 | 0 | 18 |
+| manifold | T_bottom_tangent_drain | 19 | 1 | 0 | 0 | 19 |
+| manifold | ball_axial_offset_sphere_seat | 19 | 2 | 0 | 0 | 19 |
+| manifold | ball_vs_sphere_seat_radius | 19 | 2 | 0 | 0 | 19 |
+| manifold | jitter_1e-5 | 20 | 2 | 0 | 0 | 20 |
+| manifold | sphere_seat_radius | 19 | 2 | 0 | 0 | 19 |
+| manifold | spotface_tangent | 19 | 7 | 0 | 0 | 19 |
+| pump_housing | Rt_eq_shell_t4 | 19 | 0 | 10 | 0 | 9 |
+| pump_housing | Rt_eq_t_jitter_1e-5 | 20 | 0 | 20 | 0 | 0 |
+| pump_housing | Rt_t_grid | 64 | 0 | 29 | 0 | 35 |
+| pump_housing | bolt_hole_tangent_fillet | 19 | 1 | 0 | 0 | 19 |
+| pump_housing | boss_foot_fillet_tangent_rim | 19 | 3 | 7 | 0 | 12 |
+| pump_housing | outlet_boss_full_round | 19 | 0 | 10 | 0 | 9 |
+| pump_housing | outlet_boss_plane_on_cavity | 19 | 0 | 0 | 5 | 14 |
+| pump_housing | rim_fillet_meets_boss | 19 | 0 | 3 | 4 | 12 |
+| pump_housing | ring_bore_on_inner_wall | 19 | 0 | 0 | 2 | 17 |
+| pump_housing | shell_t_eq_Rt4 | 19 | 0 | 11 | 0 | 8 |
+| pump_housing | shell_t_eq_Rt6 | 19 | 0 | 10 | 0 | 9 |
+| pump_housing | shell_t_eq_Rt8 | 19 | 0 | 10 | 0 | 9 |
+| bracket | rf_depth_grid | 25 | 0 | 1 | 0 | 0 |
+| bracket | rf_eq_pocket_depth | 19 | 0 | 10 | 0 | 0 |
+| bracket | rf_eq_rc_eq_depth_4 | 10 | 0 | 1 | 0 | 1 |
+| bracket | rf_eq_rc_eq_depth_jitter_1e-5 | 10 | 0 | 10 | 0 | 0 |
+
+All hard silent failures:
+manifold#10 spotface_tangent {"R_cb_d": 26.0} -> invalid
+manifold#19 T_bottom_tangent_drain {"T_depth": 39.0000001} -> invalid; volume +0.233%; seat_removed 9.408617 vs 9.336011 mm3
+manifold#21 spotface_tangent {"R_cb_d": 26.0000001} -> invalid
+manifold#32 spotface_tangent {"R_cb_d": 25.9999999} -> invalid
+manifold#43 spotface_tangent {"R_cb_d": 26.0000003} -> invalid
+manifold#54 spotface_tangent {"R_cb_d": 25.9999997} -> invalid
+manifold#56 A_equal_dia {"A_d": 10.000001} -> volume -0.201%
+manifold#65 spotface_tangent {"R_cb_d": 26.000001} -> invalid; solids=2; volume -100.000%; op volume out of bounds: cut_Bpass (args 221687.063353, tool 1119.687955 -> 0.000000 mm3); ball_cut 0.000000 vs 268.082573 mm3; ball_cut invalid; seat_removed 0.000000 vs 9.336011 mm3
+manifold#76 spotface_tangent {"R_cb_d": 25.999999} -> invalid
+manifold#78 A_equal_dia {"A_d": 10.000003} -> volume -0.201%
+manifold#90 A_equal_dia_axis_offset {"A_d": 10.0, "A_x": -22.000003} -> volume -0.201%
+manifold#100 A_equal_dia {"A_d": 10.00001} -> invalid; volume -0.266%; seat_removed 10.338835 vs 9.336011 mm3
+manifold#112 A_equal_dia_axis_offset {"A_d": 10.0, "A_x": -22.00001} -> volume -0.201%
+manifold#122 A_equal_dia {"A_d": 10.00003} -> invalid; solids=4; volume -107.187%; op volume out of bounds: cut_MP (args 220781.111829, tool 1169.037140 -> -590.000725 mm3); op volume out of bounds: cut_MT (args -590.000725, tool 1169.037140 -> -1764.062651 mm3); op
+manifold#130 R_tip_on_drain {"R_depth": 34.19314504777952} -> solids=0; volume -100.000%; op volume out of bounds: cut_DR (args 216982.107262, tool 1523.251711 -> 0.000000 mm3); seat_removed 0.000000 vs 9.336011 mm3
+manifold#134 A_equal_dia_axis_offset {"A_d": 10.0, "A_x": -22.00003} -> volume -0.201%
+manifold#215 ball_vs_sphere_seat_radius {"ball_r": 4.0000001} -> ball_common 0.000000 vs 0.000003 mm3
+manifold#216 ball_axial_offset_sphere_seat {"ball_ds": 1e-07} -> ball_common 0.000000 vs 0.000001 mm3
+manifold#222 sphere_seat_radius {"B_sph_r": 3.9999999} -> ball_common 0.000000 vs 0.000003 mm3
+manifold#225 ball_vs_sphere_seat_radius {"ball_r": 4.0000003} -> ball_common 0.000000 vs 0.000009 mm3
+manifold#226 ball_axial_offset_sphere_seat {"ball_ds": 3e-07} -> ball_common 0.000000 vs 0.000004 mm3
+manifold#232 sphere_seat_radius {"B_sph_r": 3.9999997} -> ball_common 0.000000 vs 0.000009 mm3
+manifold#377 jitter_1e-5 {"A_cb_d": 14.00000183190608, "A_cb_h": 1.9999947060246333, "A_ch": 0.8000060440536756, "A -> volume +3.107%
+manifold#391 jitter_1e-5 {"A_cb_d": 13.999996857845682, "A_cb_h": 1.9999970932483289, "A_ch": 0.8000070222780422, " -> invalid; volume -100.000%; op volume out of bounds: cut_CR (args 220458.524301, tool 1494.977768 -> 0.000000 mm3); ball_cut 0.000000 vs 268.081626 mm3; ball_cut invalid; seat_removed 0.000000 vs 9.336098 mm3; check op vo
+manifold#420 A_equal_dia_jitter_1e-5 {"A_cb_d": 14.00000911877655, "A_cb_h": 2.000000410813593, "A_ch": 0.8000017415976938, "A_ -> volume -0.201%
+manifold#421 A_equal_dia_jitter_1e-5 {"A_cb_d": 13.999994984912744, "A_cb_h": 2.0000085963175818, "A_ch": 0.7999934571788183, " -> invalid; volume -100.117%; op volume out of bounds: cut_MP (args 220516.714691, tool 1169.034968 -> -243.310708 mm3); seat_removed 0.000000 vs 9.336189 mm3; check op volume out of bounds: ball_common (args -243.310708, t
+manifold#422 A_equal_dia_jitter_1e-5 {"A_cb_d": 14.000007372396412, "A_cb_h": 1.9999910248040762, "A_ch": 0.7999929208621929, " -> volume +3.120%
+manifold#424 A_equal_dia_jitter_1e-5 {"A_cb_d": 14.000008739257204, "A_cb_h": 2.0000000113139027, "A_ch": 0.8000026838695656, " -> volume -0.201%
+pump_housing#151 bolt_hole_tangent_fillet {"bolt_pcd_r": 53.499} -> volume -0.152%
+pump_housing#179 boss_foot_fillet_tangent_rim {"R_bf": 10.0001, "R_t": 20.0} -> invalid; op volume out of bounds: fuse_outlet_boss (args 0.000000, tool 6126.105675 -> 0.000000 mm3)
+pump_housing#183 boss_foot_fillet_tangent_rim {"R_bf": 10.0003, "R_t": 20.0} -> invalid; op volume out of bounds: fuse_outlet_boss (args 0.000000, tool 6126.105675 -> 0.000000 mm3)
+pump_housing#187 boss_foot_fillet_tangent_rim {"R_bf": 10.001, "R_t": 20.0} -> invalid; op volume out of bounds: fuse_outlet_boss (args 0.000000, tool 6126.105675 -> 0.000000 mm3)

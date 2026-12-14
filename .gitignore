@@ -1,0 +1,26 @@
+# virtual environments
+.venv/
+venv/
+venv*/
+env/
+.env/
+
+# Python caches and build output
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# run logs (results.csv and analysis.txt are the kept outputs)
+hunt_run.log
+
+# editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+demo/shots/step5_frames/
+
+LOG.md

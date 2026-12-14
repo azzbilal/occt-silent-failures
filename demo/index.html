@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OCCT says done</title>
+<meta name="description" content="Step-by-step replay of two OpenCascade booleans that report success while the shape is wrong. Every value comes from demo/data/trace.json.">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{ "imports": { "three": "./vendor/three.module.js", "three/addons/": "./vendor/addons/" } }
+</script>
+</head>
+<body>
+<header class="top">
+  <h1>OCCT says done <span>replay of real runs</span></h1>
+  <nav class="scenes" aria-label="Scenes" id="scenes"></nav>
+</header>
+
+<main class="lab">
+  <aside class="timeline" aria-labelledby="tl-h">
+    <h2 id="tl-h">Operations</h2>
+    <ol id="steps"></ol>
+  </aside>
+
+  <section class="stage" aria-label="3D view of the part">
+    <div class="stage-head">
+      <p class="caption" id="caption"></p>
+      <p class="caption-sub" id="caption-sub" hidden></p>
+      <p class="trigger" id="trigger"></p>
+    </div>
+    <div class="viewport" id="stage">
+      <div class="panes" id="panes" hidden>
+        <p class="pane-label left">Expected (manifold3d)</p>
+        <p class="pane-label right">OCCT returned</p>
+      </div>
+      <svg class="leaders" id="leaders" aria-hidden="true"></svg>
+      <div class="sheet">
+        <button id="xray" class="xray" type="button" aria-pressed="false" title="X-ray (x)">X-ray</button>
+        <div class="titleblock" id="titleblock" aria-hidden="true"></div>
+      </div>
+      <div class="endcard" id="endcard" hidden></div>
+    </div>
+  </section>
+
+  <aside class="panel" aria-live="polite" aria-labelledby="step-title">
+    <h2>Step</h2>
+    <div class="step-head">
+      <h3 id="step-title"></h3>
+      <p class="num" id="step-params"></p>
+    </div>
+    <div class="compare">
+      <div class="col says">
+        <h4>OCCT says</h4>
+        <div id="says"></div>
+      </div>
+      <div class="col checks">
+        <h4>Our checks</h4>
+        <div class="verdict" id="verdict"></div>
+        <p class="insight" id="insight" hidden></p>
+        <dl id="checks"></dl>
+        <details class="more" id="more" hidden>
+          <summary>details</summary>
+          <dl id="checks-more"></dl>
+        </details>
+      </div>
+    </div>
+    <div class="note" id="note"></div>
+  </aside>
+</main>
+
+<footer class="transport">
+  <div class="buttons">
+    <button id="prev" aria-label="Previous step" title="Previous step (left arrow)">&#9664;&#xFE0E;</button>
+    <button id="play" class="play" aria-label="Play">Play</button>
+    <button id="next" aria-label="Next step" title="Next step (right arrow)">&#9654;&#xFE0E;</button>
+  </div>
+  <input id="scrub" class="scrub" type="range" min="0" max="0" step="1" value="0" aria-label="Step">
+  <p class="keys"><kbd>Space</kbd> play or pause <kbd>&#8592;</kbd> <kbd>&#8594;</kbd> step <kbd>1</kbd> <kbd>2</kbd> scene <kbd>X</kbd> x-ray</p>
+</footer>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>

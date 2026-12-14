@@ -1,0 +1,13 @@
+OCP 8.0.1.1 | cadquery 2.9.0.dev0
+sizes {'r_out': 40.0, 'r_in': 37.0, 'half_len': 25.0, 'r_slot': 5.0, 'slot_half': 45.0} 
+tube    volume 36285.3951 valid True max tol 1e-07 solids 1 faces 4
+tool    volume 14137.1669 valid True max tol 1e-07 solids 2 faces 6
+S       volume 34721.8493 valid True max tol 2e-07 solids 1 faces 8 | BRepAlgoAPI_Check True
+clean(S, UnifyEdges True, UnifyFaces True, ConcatBSplines True): volume 194956.9493 valid False max tol 2.44e+96 solids 1 faces 6
+clean(S, UnifyEdges False, UnifyFaces True, ConcatBSplines True): volume 30779.6507 valid True max tol 2e-07 solids 1 faces 6
+clean(S, UnifyEdges True, UnifyFaces True, ConcatBSplines False): volume 34721.8493 valid True max tol 2e-07 solids 1 faces 6
+clean(S, UnifyEdges False, UnifyFaces True, ConcatBSplines False): volume 34721.8493 valid True max tol 2e-07 solids 1 faces 6
+clean(Copy(S)):         volume 34721.8493 valid True max tol 2e-07 solids 1 faces 6
+clean(Copy(S, False)):  volume 194956.9493 valid False max tol 2.44e+96 solids 1 faces 6
+Workplane.cut(notch, clean=True): volume 191761.1118 valid False max tol 2.44e+96 solids 1 faces 11
+Workplane.cut(notch, clean=False): volume 34662.1827 valid True max tol 2e-07 solids 1 faces 13

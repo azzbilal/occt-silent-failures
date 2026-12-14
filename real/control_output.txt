@@ -1,0 +1,8 @@
+
+PASS  case 1 nominal (d18): hard flag fired=False expected=False; tolerance flags 2 (on a correct shape)
+PASS  case 1 bad (d18.0000015): hard flag fired=True expected=True; tolerance flags 2
+PASS  case 2 nominal (d10): hard flag fired=False expected=False; tolerance flags 0
+PASS  case 2 bad (d10.000001): hard flag fired=True expected=True; tolerance flags 2
+PASS  case 3 nominal (r53.5): hard flag fired=False expected=False; tolerance flags 2 (on a correct shape)
+PASS  case 3 bad (r53.499): hard flag fired=True expected=True; tolerance flags 2
+control PASSED

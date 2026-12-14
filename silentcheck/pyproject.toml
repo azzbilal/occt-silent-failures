@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "silentcheck"
+version = "0.1.0"
+description = "Find silent OCCT failures: shapes that come back without an error but are wrong"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["cadquery>=2.4", "manifold3d>=3.5,<5", "numpy"]
+
+[project.scripts]
+silentcheck = "silentcheck.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+silentcheck = ["report_template.html"]

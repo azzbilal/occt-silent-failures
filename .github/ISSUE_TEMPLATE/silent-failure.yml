@@ -1,0 +1,45 @@
+name: Silent failure
+description: An OCCT operation returned a wrong shape without an error
+title: "Silent failure: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the report. A small script that we can run as is helps most.
+  - type: textarea
+    id: script
+    attributes:
+      label: CadQuery script
+      description: The smallest script that shows the problem. It should set `result` or call `show_object(...)`.
+      render: python
+    validations:
+      required: true
+  - type: input
+    id: occt-version
+    attributes:
+      label: OCCT version
+      description: For example the cadquery-ocp version from `pip show cadquery-ocp`.
+    validations:
+      required: true
+  - type: input
+    id: cadquery-version
+    attributes:
+      label: CadQuery version
+      description: From `pip show cadquery`.
+    validations:
+      required: true
+  - type: textarea
+    id: silentcheck-output
+    attributes:
+      label: What silentcheck printed
+      description: The output of `silentcheck your_script.py` (add `--json` for every step).
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected result
+      description: What the shape should be, for example its volume and how you know it.
+    validations:
+      required: true

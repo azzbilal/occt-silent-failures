@@ -1,0 +1,10 @@
+{
+  "name": "silent failures in OpenCascade",
+  "image": "mcr.microsoft.com/devcontainers/python:3.11-bookworm",
+  "postCreateCommand": "sudo apt-get update && sudo apt-get install -y --no-install-recommends libgl1 libglu1-mesa libxrender1 && pip install cadquery 'manifold3d>=3.5,<5' ./silentcheck",
+  "customizations": {
+    "vscode": {
+      "extensions": ["ms-python.python"]
+    }
+  }
+}

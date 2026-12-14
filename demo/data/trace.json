@@ -1,0 +1,803 @@
+{
+ "meta": {
+  "generated_by": "demo/trace.py",
+  "seconds": 32.2,
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python": "3.12.10",
+  "cadquery": "2.8.0",
+  "occt": "7.9.3",
+  "manifold3d": "3.5.5",
+  "units": "mm, mm2, mm3; meshes in the CAD frame (Z up)",
+  "truth_note": "truth_m3: manifold3d, extrapolated from 1024 and 2048 segments, err = |V2048 - Vext|; truth_sdf: octree SDF integration at 0.1 mm, err = |V0.1 - V0.2|; truth meshes: the same manifold3d booleans at 192 segments, for display"
+ },
+ "scenes": [
+  {
+   "id": "case1",
+   "title": "Touching port chamfers",
+   "part": "Manifold block 80 x 60 x 50 mm",
+   "caption": "A 1.5 nanometre change in one diameter. OCCT reports done at every step.",
+   "trigger": "T port spot face d18.0000015 instead of d18.0. The two entry chamfer outlines, tangent by design, then overlap by 0.75 nm.",
+   "claimed_nm": 1.5,
+   "section": null,
+   "end_card": {
+    "headline": "5 operations. OCCT said done 5 times.",
+    "in": "a 1.5 nm change",
+    "out": "223,026.6 mm3 of part gone",
+    "facts": [
+     "OCCT volume 0.000 mm3",
+     "manifold3d truth 223026.616 mm3"
+    ]
+   },
+   "params_bad": {
+    "T_cb_d": 18.0000015
+   },
+   "params_nominal": {
+    "T_cb_d": 18.0
+   },
+   "steps": [
+    {
+     "index": 0,
+     "label": "block",
+     "operation": "Start with the block",
+     "params": "Manifold block 80 x 60 x 50 mm",
+     "occt": null,
+     "checks": {
+      "valid": true,
+      "solids": 1,
+      "volume": 240000.0,
+      "max_tolerance": 1e-07,
+      "truth_m3": 240000.0,
+      "truth_m3_err": 0.0,
+      "truth_sdf": 239999.99999999997,
+      "truth_sdf_err": 2.9103830456733704e-11,
+      "verdict": "ok",
+      "failure": null
+     },
+     "mesh": "data/case1/step0_part.glb",
+     "tool_mesh": null,
+     "fault_mesh": null,
+     "truth_mesh": null,
+     "loose_edges": [],
+     "focus": [
+      0,
+      0,
+      25
+     ]
+    },
+    {
+     "index": 1,
+     "label": "P",
+     "operation": "Cut pressure port P",
+     "params": "d10 x 34, spot face d18 x 2.5, chamfer 1",
+     "occt": {
+      "is_done": true,
+      "has_errors": false,
+      "has_warnings": false,
+      "brepcheck_valid": true
+     },
+     "checks": {
+      "valid": true,
+      "solids": 1,
+      "volume": 236781.84927040557,
+      "max_tolerance": 1.0000000355271367e-07,
+      "truth_m3": 236781.8492703474,
+      "truth_m3_err": 0.005048402119427919,
+      "truth_sdf": 236781.2912985844,
+      "truth_sdf_err": 0.684328112838557,
+      "verdict": "ok",
+      "verdict_title": null,
+      "detail_lines": [],
+      "insight": null,
+      "failure": null,
+      "reasons": []
+     },
+     "mesh": "data/case1/step1_part.glb",
+     "mesh_patched_faces": [],
+     "tool_mesh": "data/case1/step1_tool.glb",
+     "fault_mesh": null,
+     "rejected_mesh": null,
+     "differs_mesh": null,
+     "fault_faces": [],
+     "fault_faces_info": [],
+     "opening_mesh": null,
+     "truth_mesh": "data/case1/step1_truth.glb",
+     "loose_edges": [],
+     "loose_vertices": [],
+     "focus": [
+      -21.999999999999986,
+      8.050960978450812,
+      37.757893359689994
+     ],
+     "tool_axis": [
+      0.0,
+      0.0,
+      -1.0
+     ]
+    },
+    {
+     "index": 2,
+     "label": "T",
+     "operation": "Cut tank port T",
+     "params": "d10 x 44, spot face d18.0000015 x 2.5, chamfer 1",
+     "occt": {
+      "is_done": true,
+      "has_errors": false,
+      "has_warnings": false,
+      "brepcheck_valid": true
+     },
+     "checks": {
+      "valid": true,
+      "solids": 1,
+      "volume": 232778.30026902875,
+      "max_tolerance": 1.0000000355271367e-07,
+      "truth_m3": 232778.30026855212,
+      "truth_m3_err": 0.011328880267683417,
+      "truth_sdf": 232777.0111606406,
+      "truth_sdf_err": 1.6559620285697747,
+      "verdict": "ok",
+      "verdict_title": null,
+      "detail_lines": [],
+      "insight": null,
+      "failure": null,
+      "reasons": []
+     },
+     "mesh": "data/case1/step2_part.glb",
+     "mesh_patched_faces": [],
+     "tool_mesh": "data/case1/step2_tool.glb",
+     "fault_mesh": null,
+     "rejected_mesh": null,
+     "differs_mesh": null,
+     "fault_faces": [],
+     "fault_faces_info": [],
+     "opening_mesh": null,
+     "truth_mesh": "data/case1/step2_truth.glb",
+     "loose_edges": [],
+     "loose_vertices": [],
+     "focus": [
+      22.000000000000004,
+      8.05096098107166,
+      34.40320494967252
+     ],
+     "tool_axis": [
+      0.0,
+      0.0,
+      -1.0
+     ]
+    },
+    {
+     "index": 3,
+     "label": "R",
+     "operation": "Cut relief cartridge cavity",
+     "params": "d16 x 30, spot face d22 x 3, chamfer 1",
+     "occt": {
+      "is_done": true,
+      "has_errors": false,
+      "has_warnings": false,
+      "brepcheck_valid": false
+     },
+     "checks": {
+      "valid": false,
+      "solids": 1,
+      "volume": 225851.4647919915,
+      "max_tolerance": 24.23999916675113,
+      "truth_m3": 225851.46479154343,
+      "truth_m3_err": 0.022195198835106567,
+      "truth_sdf": 225849.85069067546,
+      "truth_sdf_err": 2.432160331431078,
+      "verdict": "fault",
+      "verdict_title": "Invalid shape",
+      "detail_lines": [
+       "an edge 5.7 um long carries a tolerance of 24.0 mm",
+       "rejected face: cone, 102.2 mm2"
+      ],
+      "insight": "Volume still right. Topology already broken.",
+      "failure": "an edge 5.7 um long carries a tolerance of 24.0 mm; rejected face: cone, 102.2 mm2",
+      "reasons": [
+       "invalid"
+      ]
+     },
+     "mesh": "data/case1/step3_part.glb",
+     "mesh_patched_faces": [
+      {
+       "index": 7,
+       "type": "cone",
+       "area": 102.1863075776424,
+       "brepmesh_area": 122.61092080517547,
+       "drawn_area": 102.16066290416656,
+       "drawn_from": "surface over its UV bounds (BRepMesh triangulation is broken)"
+      }
+     ],
+     "tool_mesh": "data/case1/step3_tool.glb",
+     "fault_mesh": "data/case1/step3_fault.glb",
+     "rejected_mesh": null,
+     "differs_mesh": null,
+     "fault_faces": [
+      7
+     ],
+     "fault_faces_info": [
+      {
+       "index": 7,
+       "type": "cone",
+       "area": 102.1863075776424,
+       "centroid": [
+        -2.220446049250313e-16,
+        7.999999999999999,
+        49.507246376811594
+       ],
+       "rejected_by_brepcheck": true,
+       "differs_from_nominal": false,
+       "shown_in_red": true,
+       "role": null,
+       "drawn_from": "surface over its UV bounds (BRepMesh triangulation is broken)",
+       "brepmesh_area": 122.61092080517547,
+       "drawn_area": 102.16066290416656
+      }
+     ],
+     "opening_mesh": null,
+     "truth_mesh": "data/case1/step3_truth.glb",
+     "loose_edges": [
+      {
+       "tolerance_mm": 24.000239249992504,
+       "length_mm": 0.005720758559921781,
+       "points": [
+        [
+         11.999999659085,
+         7.99713963282298,
+         50.0
+        ],
+        [
+         11.999999480109668,
+         7.997854727620423,
+         50.0
+        ],
+        [
+         11.999999352270391,
+         7.998569822428828,
+         50.0
+        ],
+        [
+         11.99999927556717,
+         7.999284917244556,
+         50.0
+        ],
+        [
+         11.999999250000004,
+         8.00000001206393,
+         50.0
+        ],
+        [
+         11.999999275568895,
+         8.000715106883316,
+         50.0
+        ],
+        [
+         11.999999352273841,
+         8.001430201699042,
+         50.0
+        ],
+        [
+         11.999999480114845,
+         8.002145296507447,
+         50.0
+        ],
+        [
+         11.999999659091902,
+         8.00286039130489,
+         50.0
+        ]
+       ],
+       "centre": [
+        11.999999420453525,
+        8.000000012063934,
+        50.0
+       ]
+      }
+     ],
+     "loose_vertices": [
+      {
+       "tolerance_mm": 24.23999916675113,
+       "point": [
+        11.999999659085,
+        7.99713963282298,
+        50.0
+       ]
+      },
+      {
+       "tolerance_mm": 24.239999166749854,
+       "point": [
+        11.999999659091902,
+        8.00286039130489,
+        50.0
+       ]
+      }
+     ],
+     "focus": [
+      9.59198423142003e-15,
+      8.067559697146196,
+      38.782343994024856
+     ],
+     "tool_axis": [
+      0.0,
+      0.0,
+      -1.0
+     ]
+    },
+    {
+     "index": 4,
+     "label": "CR",
+     "operation": "Cut crossover gallery",
+     "params": "d6 x 40 from the right face, plug spot face d10 x 1.5",
+     "occt": {
+      "is_done": true,
+      "has_errors": false,
+      "has_warnings": true,
+      "brepcheck_valid": false
+     },
+     "checks": {
+      "valid": false,
+      "solids": 1,
+      "volume": 224686.00607196603,
+      "max_tolerance": 31.96485080859157,
+      "truth_m3": 225132.5510748516,
+      "truth_m3_err": 0.02293743222253397,
+      "truth_sdf": 225131.0384801984,
+      "truth_sdf_err": 2.8837399361655116,
+      "verdict": "fault",
+      "verdict_title": "Invalid shape",
+      "detail_lines": [
+       "a vertex carries a tolerance of 32.0 mm",
+       "rejected face: cylinder, 725.7 mm2",
+       "3 more faces differ from the nominal run",
+       "volume 446.545 mm3 low against the truth",
+       "input to this cut was already invalid"
+      ],
+      "insight": null,
+      "failure": "a vertex carries a tolerance of 32.0 mm; rejected face: cylinder, 725.7 mm2; 3 more faces differ from the nominal run; volume 446.545 mm3 low against the truth; input to this cut was already invalid",
+      "reasons": [
+       "invalid",
+       "volume"
+      ]
+     },
+     "mesh": "data/case1/step4_part.glb",
+     "mesh_patched_faces": [
+      {
+       "index": 7,
+       "type": "cone",
+       "area": 102.1863075776424,
+       "brepmesh_area": 106.12942631176688,
+       "drawn_area": 102.16066290416656,
+       "drawn_from": "surface over its UV bounds (BRepMesh triangulation is broken)"
+      },
+      {
+       "index": 8,
+       "type": "cone",
+       "area": 84.4147824893333,
+       "brepmesh_area": 90.80748909399924,
+       "drawn_area": 84.3935977573982,
+       "drawn_from": "surface over its UV bounds (BRepMesh triangulation is broken)"
+      },
+      {
+       "index": 21,
+       "type": "cylinder",
+       "area": 725.7079029792422,
+       "brepmesh_area": 83.97220122801734,
+       "drawn_area": 725.6350449654703,
+       "drawn_from": "surface over its UV bounds (BRepMesh triangulation is broken)"
+      }
+     ],
+     "tool_mesh": "data/case1/step4_tool.glb",
+     "fault_mesh": "data/case1/step4_fault.glb",
+     "rejected_mesh": "data/case1/step4_rejected.glb",
+     "differs_mesh": "data/case1/step4_differs.glb",
+     "fault_faces": [
+      19,
+      20,
+      21,
+      25
+     ],
+     "fault_faces_info": [
+      {
+       "index": 19,
+       "type": "cylinder",
+       "area": 1357.1680263507906,
+       "centroid": [
+        -2.220446049250313e-16,
+        7.999999999999997,
+        33.5
+       ],
+       "rejected_by_brepcheck": false,
+       "differs_from_nominal": true,
+       "shown_in_red": true,
+       "role": null,
+       "drawn_from": "BRepMesh triangulation"
+      },
+      {
+       "index": 20,
+       "type": "cylinder",
+       "area": 1303.7609512397644,
+       "centroid": [
+        22.0,
+        8.000000000000004,
+        26.75
+       ],
+       "rejected_by_brepcheck": false,
+       "differs_from_nominal": true,
+       "shown_in_red": true,
+       "role": null,
+       "drawn_from": "BRepMesh triangulation"
+      },
+      {
+       "index": 21,
+       "type": "cylinder",
+       "area": 725.7079029792422,
+       "centroid": [
+        19.25,
+        8.0,
+        40.0
+       ],
+       "rejected_by_brepcheck": true,
+       "differs_from_nominal": true,
+       "shown_in_red": true,
+       "role": null,
+       "drawn_from": "surface over its UV bounds (BRepMesh triangulation is broken)",
+       "brepmesh_area": 83.97220122801734,
+       "drawn_area": 725.6350449654703
+      },
+      {
+       "index": 25,
+       "type": "cone",
+       "area": 0.0,
+       "centroid": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "rejected_by_brepcheck": false,
+       "differs_from_nominal": true,
+       "shown_in_red": true,
+       "role": null,
+       "drawn_from": "BRepMesh triangulation"
+      }
+     ],
+     "opening_mesh": null,
+     "truth_mesh": "data/case1/step4_truth.glb",
+     "loose_edges": [],
+     "loose_vertices": [
+      {
+       "tolerance_mm": 31.96485080859157,
+       "point": [
+        5.549354365273556,
+        8.000000006031968,
+        45.75
+       ]
+      }
+     ],
+     "focus": [
+      26.76697458683461,
+      8.00000000000001,
+      40.032425603593495
+     ],
+     "tool_axis": [
+      -1.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "index": 5,
+     "label": "M3",
+     "operation": "Cut M6 mounting hole",
+     "params": "d6.6 through, counterbore d11 x 6.5",
+     "occt": {
+      "is_done": true,
+      "has_errors": false,
+      "has_warnings": true,
+      "brepcheck_valid": true
+     },
+     "checks": {
+      "valid": true,
+      "solids": 0,
+      "volume": 0.0,
+      "max_tolerance": null,
+      "truth_m3": 223026.61585813848,
+      "truth_m3_err": 0.026241071085678414,
+      "truth_sdf": 223024.7319500592,
+      "truth_sdf_err": 3.2857534512586426,
+      "verdict": "fault",
+      "verdict_title": "Empty result",
+      "detail_lines": [
+       "0 solids: 223026.616 mm3 of part gone",
+       "input to this cut was already invalid"
+      ],
+      "insight": null,
+      "failure": "0 solids: 223026.616 mm3 of part gone; input to this cut was already invalid",
+      "reasons": [
+       "empty",
+       "volume"
+      ]
+     },
+     "mesh": null,
+     "mesh_patched_faces": [],
+     "tool_mesh": "data/case1/step5_tool.glb",
+     "fault_mesh": null,
+     "rejected_mesh": null,
+     "differs_mesh": null,
+     "fault_faces": [],
+     "fault_faces_info": [],
+     "opening_mesh": null,
+     "truth_mesh": "data/case1/step5_truth.glb",
+     "loose_edges": [],
+     "loose_vertices": [],
+     "focus": [
+      32.00000000000001,
+      22.031276901004315,
+      38.83931133428981
+     ],
+     "tool_axis": [
+      0.0,
+      0.0,
+      -1.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "case2",
+   "title": "Cross drilling not opened",
+   "part": "Manifold block 80 x 60 x 50 mm",
+   "caption": "Two drillings that never meet. OCCT says the part is valid.",
+   "trigger": "Port A drilled d10.000001 instead of d10.0, from the front face to the axis of the d10 P bore (equal-size cross drilling, drill-point shoulder on the P axis).",
+   "claimed_nm": 1.0,
+   "caption_sub": "d10.000001 vs d10.0 is a 1 nanometre change in diameter.",
+   "section": {
+    "normal": [
+     -1,
+     0,
+     0
+    ],
+    "point": [
+     -22,
+     8,
+     30
+    ],
+    "label": "half section on x = -22 (both bore axes)"
+   },
+   "footnote": "Workaround tested: setting a fuzzy value of 1e-6 on this cut gives 233965.262 mm3 (truth 233965.262) and the bore wall face open at the junction.",
+   "end_card": {
+    "headline": "2 operations. OCCT said done and valid.",
+    "in": "a 1 nm change",
+    "out": "two drillings that never connect",
+    "facts": [
+     "OCCT volume 233553.276 mm3",
+     "manifold3d truth 233965.262 mm3",
+     "bore wall kept 989.6 of 989.6 mm2"
+    ]
+   },
+   "params_bad": {
+    "A_d": 10.000001
+   },
+   "params_nominal": {
+    "A_d": 10.0
+   },
+   "steps": [
+    {
+     "index": 0,
+     "label": "block",
+     "operation": "Start with the block",
+     "params": "Manifold block 80 x 60 x 50 mm",
+     "occt": null,
+     "checks": {
+      "valid": true,
+      "solids": 1,
+      "volume": 240000.0,
+      "max_tolerance": 1e-07,
+      "truth_m3": 240000.0,
+      "truth_m3_err": 0.0,
+      "truth_sdf": 239999.99999999997,
+      "truth_sdf_err": 2.9103830456733704e-11,
+      "verdict": "ok",
+      "failure": null
+     },
+     "mesh": "data/case2/step0_part.glb",
+     "tool_mesh": null,
+     "fault_mesh": null,
+     "truth_mesh": null,
+     "loose_edges": [],
+     "focus": [
+      0,
+      0,
+      25
+     ]
+    },
+    {
+     "index": 1,
+     "label": "P",
+     "operation": "Cut pressure port P",
+     "params": "d10 x 34 from the top, spot face d18 x 2.5, chamfer 1",
+     "occt": {
+      "is_done": true,
+      "has_errors": false,
+      "has_warnings": false,
+      "brepcheck_valid": true
+     },
+     "checks": {
+      "valid": true,
+      "solids": 1,
+      "volume": 236781.84927040557,
+      "max_tolerance": 1.0000000355271367e-07,
+      "truth_m3": 236781.8492703474,
+      "truth_m3_err": 0.005048402119427919,
+      "truth_sdf": 236781.2912985844,
+      "truth_sdf_err": 0.684328112838557,
+      "verdict": "ok",
+      "verdict_title": null,
+      "detail_lines": [],
+      "insight": null,
+      "failure": null,
+      "reasons": []
+     },
+     "mesh": "data/case2/step1_part.glb",
+     "mesh_patched_faces": [],
+     "tool_mesh": "data/case2/step1_tool.glb",
+     "fault_mesh": null,
+     "rejected_mesh": null,
+     "differs_mesh": null,
+     "fault_faces": [],
+     "fault_faces_info": [],
+     "opening_mesh": null,
+     "truth_mesh": "data/case2/step1_truth.glb",
+     "loose_edges": [],
+     "loose_vertices": [],
+     "focus": [
+      -21.999999999999986,
+      8.050960978450812,
+      37.757893359689994
+     ],
+     "tool_axis": [
+      0.0,
+      0.0,
+      -1.0
+     ]
+    },
+    {
+     "index": 2,
+     "label": "A",
+     "operation": "Cut work port A",
+     "params": "d10.000001 x 38 from the front face to the P axis, spot face d14 x 2, chamfer 0.8",
+     "occt": {
+      "is_done": true,
+      "has_errors": false,
+      "has_warnings": false,
+      "brepcheck_valid": true
+     },
+     "checks": {
+      "valid": true,
+      "solids": 1,
+      "volume": 233553.27624169915,
+      "max_tolerance": 0.00025913697319029027,
+      "truth_m3": 233965.26212063103,
+      "truth_m3_err": 0.009205406910041347,
+      "truth_sdf": 233964.20802275333,
+      "truth_sdf_err": 1.6090760703664273,
+      "verdict": "fault",
+      "verdict_title": "Junction not opened",
+      "detail_lines": [
+       "OCCT kept the whole bore wall (989.6 of 989.6 mm2)",
+       "volume off by 411.986 mm3"
+      ],
+      "insight": null,
+      "failure": "OCCT kept the whole bore wall (989.6 of 989.6 mm2); volume off by 411.986 mm3",
+      "reasons": [
+       "volume",
+       "covered"
+      ],
+      "p_wall_covers_opening": true,
+      "p_wall_area": 989.601685880785,
+      "p_wall_full_area": 989.6016858807849,
+      "probe_point": [
+       -22.0,
+       3.0,
+       30.0
+      ],
+      "opening_centre": [
+       -22.000024795532227,
+       4.841132164001465,
+       30.0
+      ],
+      "truth_opening_area": 99.98837654548706,
+      "truth_material_on_A_axis": 0.0,
+      "truth_air_pockets": 1
+     },
+     "mesh": "data/case2/step2_part.glb",
+     "mesh_patched_faces": [],
+     "tool_mesh": "data/case2/step2_tool.glb",
+     "fault_mesh": "data/case2/step2_fault.glb",
+     "rejected_mesh": null,
+     "differs_mesh": null,
+     "fault_faces": [
+      13,
+      14,
+      16,
+      17
+     ],
+     "fault_faces_info": [
+      {
+       "index": 13,
+       "type": "cylinder",
+       "area": 989.601685880785,
+       "centroid": [
+        -22.0,
+        8.0,
+        31.75
+       ],
+       "rejected_by_brepcheck": false,
+       "differs_from_nominal": true,
+       "shown_in_red": true,
+       "role": "bore wall covering the junction",
+       "drawn_from": "BRepMesh triangulation"
+      },
+      {
+       "index": 14,
+       "type": "cone",
+       "area": 91.62719107854004,
+       "centroid": [
+        -22.0,
+        9.00143446518937,
+        29.999999999999996
+       ],
+       "rejected_by_brepcheck": false,
+       "differs_from_nominal": true,
+       "shown_in_red": false,
+       "role": null,
+       "drawn_from": "BRepMesh triangulation"
+      },
+      {
+       "index": 16,
+       "type": "cylinder",
+       "area": 50.064914980526495,
+       "centroid": [
+        -22.000035102583816,
+        6.038844125696148,
+        33.92609158129087
+       ],
+       "rejected_by_brepcheck": false,
+       "differs_from_nominal": true,
+       "shown_in_red": false,
+       "role": null,
+       "drawn_from": "BRepMesh triangulation"
+      },
+      {
+       "index": 17,
+       "type": "cylinder",
+       "area": 49.95257050770309,
+       "centroid": [
+        -21.999945307953514,
+        6.03474121913555,
+        26.072375955954232
+       ],
+       "rejected_by_brepcheck": false,
+       "differs_from_nominal": true,
+       "shown_in_red": false,
+       "role": null,
+       "drawn_from": "BRepMesh triangulation"
+      }
+     ],
+     "opening_mesh": "data/case2/step2_opening.glb",
+     "truth_mesh": "data/case2/step2_truth.glb",
+     "loose_edges": [],
+     "loose_vertices": [],
+     "focus": [
+      -21.999999999999986,
+      -16.600409347651865,
+      30.04373908139197
+     ],
+     "tool_axis": [
+      0.0,
+      1.0,
+      0.0
+     ]
+    }
+   ]
+  }
+ ]
+}

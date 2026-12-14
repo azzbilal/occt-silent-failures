@@ -1,0 +1,46 @@
+# cq_union_inputs.py, 2026-12-04, CadQuery 2.8.0, cadquery-ocp 7.9.3.1.1, own geometry (round dimensions; A, B from usd_input_repro.py, OCP-built, wrapped as cq.Solid). One process per row, fresh shapes. A/B snapshots are taken before the fuse, so a change that also shows with clean=False comes from the fuse. Unfiltered.
+cadquery 2.8.0 | cadquery-ocp 7.9.3.1.1 | case 17.5,-30,0,3,1 | mode wp_clean
+  A: text changed True (Curve2ds 4->11); valid True->True; volume 229905.079->229905.079
+  B: text changed True (Curve2ds 6->8); valid True->True; volume 82741.697->82741.697
+  r: volume 235677.755 valid False faces 12
+rc 0
+cadquery 2.8.0 | cadquery-ocp 7.9.3.1.1 | case 17.5,-30,0,3,1 | mode wp_noclean
+  A: text changed True (Curve2ds 4->11); valid True->True; volume 229905.079->229905.079
+  B: text changed False (Curve2ds 6->6); valid True->True; volume 82741.697->82741.697
+  r: volume 235677.755 valid True faces 12
+rc 0
+cadquery 2.8.0 | cadquery-ocp 7.9.3.1.1 | case 17.5,-30,0,3,1 | mode solid_fuse
+  A: text changed True (Curve2ds 4->11); valid True->True; volume 229905.079->229905.079
+  B: text changed True (Curve2ds 6->8); valid True->True; volume 82741.697->82741.697
+  r: volume 235677.755 valid False faces 12
+rc 0
+cadquery 2.8.0 | cadquery-ocp 7.9.3.1.1 | case 17.5,-30,0,3,-1 | mode wp_clean
+  A: text changed True (Curve2ds 4->16); valid True->True; volume 229905.079->229905.079
+  B: text changed True (Curve2ds 4->6); valid True->True; volume 82741.697->82741.697
+  r: volume 235677.755 valid False faces 12
+rc 0
+cadquery 2.8.0 | cadquery-ocp 7.9.3.1.1 | case 17.5,-30,0,3,-1 | mode wp_noclean
+  A: text changed True (Curve2ds 4->16); valid True->True; volume 229905.079->229905.079
+  B: text changed False (Curve2ds 4->4); valid True->True; volume 82741.697->82741.697
+  r: volume 235677.755 valid True faces 12
+rc 0
+cadquery 2.8.0 | cadquery-ocp 7.9.3.1.1 | case 17.5,-30,0,3,-1 | mode solid_fuse
+  A: text changed True (Curve2ds 4->16); valid True->True; volume 229905.079->229905.079
+  B: text changed True (Curve2ds 4->6); valid True->True; volume 82741.697->82741.697
+  r: volume 235677.755 valid False faces 12
+rc 0
+cadquery 2.8.0 | cadquery-ocp 7.9.3.1.1 | case 17.5,0,0,3,1 | mode wp_clean
+  A: text changed True (Curve2ds 4->18); valid True->True; volume 233484.510->233484.510
+  B: text changed True (Curve2ds 6->8); valid True->True; volume 82741.697->82741.697
+  r: volume 239257.187 valid True faces 11
+rc 0
+cadquery 2.8.0 | cadquery-ocp 7.9.3.1.1 | case 17.5,0,0,3,1 | mode wp_noclean
+  A: text changed True (Curve2ds 4->18); valid True->True; volume 233484.510->233484.510
+  B: text changed False (Curve2ds 6->6); valid True->True; volume 82741.697->82741.697
+  r: volume 239257.187 valid True faces 11
+rc 0
+cadquery 2.8.0 | cadquery-ocp 7.9.3.1.1 | case 17.5,0,0,3,1 | mode solid_fuse
+  A: text changed True (Curve2ds 4->18); valid True->True; volume 233484.510->233484.510
+  B: text changed True (Curve2ds 6->8); valid True->True; volume 82741.697->82741.697
+  r: volume 239257.187 valid True faces 11
+rc 0

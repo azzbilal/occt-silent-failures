@@ -1,0 +1,58 @@
+cadquery-ocp 8.0.1.1.0
+== S1 R_IN, R_MID, R_OUT, T, H_TUBE, H_RING = (10.0, 12.0, 14.0, 1.5, 20.0, 5.0); truth (closed form) V 6783.143
+  Fuse(ring, body) parallel=True FuzzyValue 1e-07            body V    6783.143 faces 13 tol 1e-07 | ring V   751.285 tol 1e-07 | IsDone True solids 1 V     751.285 valid True  WRONG
+  Fuse(ring, body) parallel=True FuzzyValue 1e-06            body V    6783.143 faces 13 tol 1e-07 | ring V   751.285 tol 1e-07 | IsDone True solids 1 V     751.285 valid True  WRONG
+  Fuse(ring, body) parallel=True FuzzyValue 0.0001           body V    6783.143 faces 13 tol 1e-07 | ring V   751.285 tol 1e-07 | IsDone True solids 1 V     751.285 valid True  WRONG
+  Fuse(ring, body) parallel=False FuzzyValue 1e-07           body V    6783.143 faces 13 tol 1e-07 | ring V   751.285 tol 1e-07 | IsDone True solids 1 V     751.285 valid True  WRONG
+  Fuse(ring, body) parallel=False FuzzyValue 1e-06           body V    6783.143 faces 13 tol 1e-07 | ring V   751.285 tol 1e-07 | IsDone True solids 1 V     751.285 valid True  WRONG
+  Fuse(ring, body) parallel=False FuzzyValue 0.0001          body V    6783.143 faces 13 tol 1e-07 | ring V   751.285 tol 1e-07 | IsDone True solids 1 V     751.285 valid True  WRONG
+  Fuse(ring, body) two-argument constructor FuzzyValue 1e-07 body V    6783.143 faces 13 tol 1e-07 | ring V   751.285 tol 1e-07 | IsDone True solids 1 V     751.285 valid True  WRONG
+  Fuse(body, ring) (other argument order) FuzzyValue 1e-07   body V    6783.143 faces 13 tol 1e-07 | ring V   751.285 tol 1e-07 | IsDone True solids 1 V    6783.143 valid True  right
+  Fuse(ring, body), body not unified FuzzyValue 1e-07        body V    6783.143 faces 15 tol 1e-07 | ring V   751.285 tol 1e-07 | IsDone True solids 1 V    6783.143 valid True  right
+  Fuse(ring, body), body unified faces only FuzzyValue 1e-07 body V    6783.143 faces 13 tol 1e-07 | ring V   751.285 tol 1e-07 | IsDone True solids 1 V     751.285 valid True  WRONG
+  Fuse(ring, body), body unified edges only FuzzyValue 1e-07 body V    6783.143 faces 15 tol 1e-07 | ring V   751.285 tol 1e-07 | IsDone True solids 1 V    6783.143 valid True  right
+  Fuse(ring, body), ConcatBSplines off FuzzyValue 1e-07      body V    6783.143 faces 13 tol 1e-07 | ring V   751.285 tol 1e-07 | IsDone True solids 1 V     751.285 valid True  WRONG
+  Fuse(ring 25 % taller, body) FuzzyValue 1e-07              body V    6783.143 faces 13 tol 1e-07 | ring V   939.106 tol 1e-07 | IsDone True solids 1 V     939.106 valid True  WRONG
+  Fuse(ring with tabs half as wide, body) FuzzyValue 1e-07   body V    6783.143 faces 13 tol 1e-07 | ring V   721.167 tol 1e-07 | IsDone True solids 1 V     721.167 valid True  WRONG
+  cleaned body: BRepCheck valid True, ring valid True
+  BOPAlgo_CheckerSI on the body: errors False warnings False []
+  BOPAlgo_ArgumentAnalyzer(ring, body), 9 of 9 check modes on, operation type left at its default: faulty False []
+  BOPAlgo_BOP fuse(ring, body): errors False warnings False [] V 751.285
+== S2 R_IN, R_MID, R_OUT, T, H_TUBE, H_RING = (30.0, 34.0, 40.0, 5.0, 40.0, 8.0); truth (closed form) V 95361.542
+  Fuse(ring, body) parallel=True FuzzyValue 1e-07            body V   95361.542 faces 12 tol 1e-07 | ring V  7396.948 tol 1e-07 | IsDone True solids 1 V    7396.948 valid True  WRONG
+  Fuse(ring, body) parallel=True FuzzyValue 1e-06            body V   95361.542 faces 12 tol 1e-07 | ring V  7396.948 tol 1e-07 | IsDone True solids 1 V    7396.948 valid True  WRONG
+  Fuse(ring, body) parallel=True FuzzyValue 0.0001           body V   95361.542 faces 12 tol 1e-07 | ring V  7396.948 tol 1e-07 | IsDone True solids 1 V    7396.948 valid True  WRONG
+  Fuse(ring, body) parallel=False FuzzyValue 1e-07           body V   95361.542 faces 12 tol 1e-07 | ring V  7396.948 tol 1e-07 | IsDone True solids 1 V    7396.948 valid True  WRONG
+  Fuse(ring, body) parallel=False FuzzyValue 1e-06           body V   95361.542 faces 12 tol 1e-07 | ring V  7396.948 tol 1e-07 | IsDone True solids 1 V    7396.948 valid True  WRONG
+  Fuse(ring, body) parallel=False FuzzyValue 0.0001          body V   95361.542 faces 12 tol 1e-07 | ring V  7396.948 tol 1e-07 | IsDone True solids 1 V    7396.948 valid True  WRONG
+  Fuse(ring, body) two-argument constructor FuzzyValue 1e-07 body V   95361.542 faces 12 tol 1e-07 | ring V  7396.948 tol 1e-07 | IsDone True solids 1 V    7396.948 valid True  WRONG
+  Fuse(body, ring) (other argument order) FuzzyValue 1e-07   body V   95361.542 faces 12 tol 1e-07 | ring V  7396.948 tol 1e-07 | IsDone True solids 1 V   95361.542 valid True  right
+  Fuse(ring, body), body not unified FuzzyValue 1e-07        body V   95361.542 faces 15 tol 1e-07 | ring V  7396.948 tol 1e-07 | IsDone True solids 1 V   95361.542 valid True  right
+  Fuse(ring, body), body unified faces only FuzzyValue 1e-07 body V   95361.542 faces 12 tol 1e-07 | ring V  7396.948 tol 1e-07 | IsDone True solids 1 V    7396.948 valid True  WRONG
+  Fuse(ring, body), body unified edges only FuzzyValue 1e-07 body V   95361.542 faces 15 tol 1e-07 | ring V  7396.948 tol 1e-07 | IsDone True solids 1 V   95361.542 valid True  right
+  Fuse(ring, body), ConcatBSplines off FuzzyValue 1e-07      body V   95361.542 faces 12 tol 1e-07 | ring V  7396.948 tol 1e-07 | IsDone True solids 1 V    7396.948 valid True  WRONG
+  Fuse(ring 25 % taller, body) FuzzyValue 1e-07              body V   95361.542 faces 12 tol 1e-07 | ring V  9246.185 tol 1e-07 | IsDone True solids 1 V    9246.185 valid True  WRONG
+  Fuse(ring with tabs half as wide, body) FuzzyValue 1e-07   body V   95361.542 faces 12 tol 1e-07 | ring V  6914.350 tol 1e-07 | IsDone True solids 1 V   95361.542 valid True  right
+  cleaned body: BRepCheck valid True, ring valid True
+  BOPAlgo_CheckerSI on the body: errors False warnings False []
+  BOPAlgo_ArgumentAnalyzer(ring, body), 9 of 9 check modes on, operation type left at its default: faulty False []
+  BOPAlgo_BOP fuse(ring, body): errors False warnings False [] V 7396.948
+== S3 R_IN, R_MID, R_OUT, T, H_TUBE, H_RING = (5.0, 6.0, 8.0, 1.0, 12.0, 2.0); truth (closed form) V 1555.436
+  Fuse(ring, body) parallel=True FuzzyValue 1e-07            body V    1555.436 faces 12 tol 1e-07 | ring V    85.171 tol 1e-07 | IsDone True solids 1 V      85.171 valid True  WRONG
+  Fuse(ring, body) parallel=True FuzzyValue 1e-06            body V    1555.436 faces 12 tol 1e-07 | ring V    85.171 tol 1e-07 | IsDone True solids 1 V      85.171 valid True  WRONG
+  Fuse(ring, body) parallel=True FuzzyValue 0.0001           body V    1555.436 faces 12 tol 1e-07 | ring V    85.171 tol 1e-07 | IsDone True solids 1 V      85.171 valid True  WRONG
+  Fuse(ring, body) parallel=False FuzzyValue 1e-07           body V    1555.436 faces 12 tol 1e-07 | ring V    85.171 tol 1e-07 | IsDone True solids 1 V      85.171 valid True  WRONG
+  Fuse(ring, body) parallel=False FuzzyValue 1e-06           body V    1555.436 faces 12 tol 1e-07 | ring V    85.171 tol 1e-07 | IsDone True solids 1 V      85.171 valid True  WRONG
+  Fuse(ring, body) parallel=False FuzzyValue 0.0001          body V    1555.436 faces 12 tol 1e-07 | ring V    85.171 tol 1e-07 | IsDone True solids 1 V      85.171 valid True  WRONG
+  Fuse(ring, body) two-argument constructor FuzzyValue 1e-07 body V    1555.436 faces 12 tol 1e-07 | ring V    85.171 tol 1e-07 | IsDone True solids 1 V      85.171 valid True  WRONG
+  Fuse(body, ring) (other argument order) FuzzyValue 1e-07   body V    1555.436 faces 12 tol 1e-07 | ring V    85.171 tol 1e-07 | IsDone True solids 1 V    1555.436 valid True  right
+  Fuse(ring, body), body not unified FuzzyValue 1e-07        body V    1555.436 faces 15 tol 1e-07 | ring V    85.171 tol 1e-07 | IsDone True solids 1 V    1555.436 valid True  right
+  Fuse(ring, body), body unified faces only FuzzyValue 1e-07 body V    1555.436 faces 12 tol 1e-07 | ring V    85.171 tol 1e-07 | IsDone True solids 1 V      85.171 valid True  WRONG
+  Fuse(ring, body), body unified edges only FuzzyValue 1e-07 body V    1555.436 faces 15 tol 1e-07 | ring V    85.171 tol 1e-07 | IsDone True solids 1 V    1555.436 valid True  right
+  Fuse(ring, body), ConcatBSplines off FuzzyValue 1e-07      body V    1555.436 faces 12 tol 1e-07 | ring V    85.171 tol 1e-07 | IsDone True solids 1 V      85.171 valid True  WRONG
+  Fuse(ring 25 % taller, body) FuzzyValue 1e-07              body V    1555.436 faces 12 tol 1e-07 | ring V   106.464 tol 1e-07 | IsDone True solids 1 V     106.464 valid True  WRONG
+  Fuse(ring with tabs half as wide, body) FuzzyValue 1e-07   body V    1555.436 faces 12 tol 1e-07 | ring V    77.122 tol 1e-07 | IsDone True solids 1 V    1555.436 valid True  right
+  cleaned body: BRepCheck valid True, ring valid True
+  BOPAlgo_CheckerSI on the body: errors False warnings False []
+  BOPAlgo_ArgumentAnalyzer(ring, body), 9 of 9 check modes on, operation type left at its default: faulty False []
+  BOPAlgo_BOP fuse(ring, body): errors False warnings False [] V 85.171

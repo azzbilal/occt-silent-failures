@@ -1,0 +1,217 @@
+DRAW output, OCCT master 4dbfdcc (8.1.0.dev, unpatched: #1541's cut_valid.brep check gives 0.954254 invalid), Ubuntu 24.04 container occt1541, GCC 13 Release, 2026-12-04, batch mode. Script: usd_input_check.tcl (round dimensions).
+
+DRAW is running in batch mode
+OCCT Open CASCADE Technology 8.1.0.dev1-4dbfdcc4
+unifysamedom    : unifysamedom result shape [s1 s2 ...] [-f] [-e] [-nosafe] [+b] [+i] [-t val] [-a val]
+[help unifysamedom] 
+=== main, concat on (+b): R 17.5 ALPHA -30 BETA 0 D 3; unifysamedom r raw +b
+A volume 229905, B volume 82741.7
+[checkshape A] This shape seems to be valid
+[checkshape B] This shape seems to be valid
+raw before: volume 235678
+[nbshapes raw -t] Number of shapes in raw
+ VERTEX    : 14
+ EDGE      : 24
+ WIRE      : 12
+ FACE      : 12
+ SHELL     : 1
+ SOLID     : 1
+ COMPSOLID : 0
+ COMPOUND  : 1
+ SHAPE     : 65
+[checkshape raw] This shape seems to be valid
+[unifysamedom r raw +b] 
+raw BREP text unchanged by the call: 0 (Curve2ds 26 -> 36)
+A BREP text unchanged by the call: 1 (Curve2ds 11 -> 11)
+B BREP text unchanged by the call: 0 (Curve2ds 6 -> 8)
+raw after: volume 235678
+[checkshape raw] On Shape faulty_1 :
+BRepCheck_UnorientableShape
+Shape faulty_2  on shape faulty_1 :
+BRepCheck_NotClosed
+
+Faulty shapes in variables faulty_1 to faulty_2
+[checkshape A] This shape seems to be valid
+[checkshape B] This shape seems to be valid
+result r: volume 235678
+[nbshapes r -t] Number of shapes in r
+ VERTEX    : 14
+ EDGE      : 24
+ WIRE      : 12
+ FACE      : 12
+ SHELL     : 1
+ SOLID     : 1
+ COMPSOLID : 0
+ COMPOUND  : 1
+ SHAPE     : 65
+[checkshape r] On Shape faulty_1 :
+BRepCheck_UnorientableShape
+Shape faulty_2  on shape faulty_1 :
+BRepCheck_NotClosed
+
+Faulty shapes in variables faulty_1 to faulty_2
+=== main, concat off: R 17.5 ALPHA -30 BETA 0 D 3; unifysamedom r raw 
+A volume 229905, B volume 82741.7
+[checkshape A] This shape seems to be valid
+[checkshape B] This shape seems to be valid
+raw before: volume 235678
+[nbshapes raw -t] Number of shapes in raw
+ VERTEX    : 14
+ EDGE      : 24
+ WIRE      : 12
+ FACE      : 12
+ SHELL     : 1
+ SOLID     : 1
+ COMPSOLID : 0
+ COMPOUND  : 1
+ SHAPE     : 65
+[checkshape raw] This shape seems to be valid
+[unifysamedom r raw ] 
+raw BREP text unchanged by the call: 0 (Curve2ds 26 -> 36)
+A BREP text unchanged by the call: 1 (Curve2ds 11 -> 11)
+B BREP text unchanged by the call: 0 (Curve2ds 6 -> 8)
+raw after: volume 235678
+[checkshape raw] On Shape faulty_1 :
+BRepCheck_UnorientableShape
+Shape faulty_2  on shape faulty_1 :
+BRepCheck_NotClosed
+
+Faulty shapes in variables faulty_1 to faulty_2
+[checkshape A] This shape seems to be valid
+[checkshape B] This shape seems to be valid
+result r: volume 235678
+[nbshapes r -t] Number of shapes in r
+ VERTEX    : 14
+ EDGE      : 24
+ WIRE      : 12
+ FACE      : 12
+ SHELL     : 1
+ SOLID     : 1
+ COMPSOLID : 0
+ COMPOUND  : 1
+ SHAPE     : 65
+[checkshape r] On Shape faulty_1 :
+BRepCheck_UnorientableShape
+Shape faulty_2  on shape faulty_1 :
+BRepCheck_NotClosed
+
+Faulty shapes in variables faulty_1 to faulty_2
+=== main, safe input mode off (-nosafe), concat on: R 17.5 ALPHA -30 BETA 0 D 3; unifysamedom r raw -nosafe +b
+A volume 229905, B volume 82741.7
+[checkshape A] This shape seems to be valid
+[checkshape B] This shape seems to be valid
+raw before: volume 235678
+[nbshapes raw -t] Number of shapes in raw
+ VERTEX    : 14
+ EDGE      : 24
+ WIRE      : 12
+ FACE      : 12
+ SHELL     : 1
+ SOLID     : 1
+ COMPSOLID : 0
+ COMPOUND  : 1
+ SHAPE     : 65
+[checkshape raw] This shape seems to be valid
+[unifysamedom r raw -nosafe +b] 
+raw BREP text unchanged by the call: 0 (Curve2ds 26 -> 52)
+A BREP text unchanged by the call: 0 (Curve2ds 11 -> 27)
+B BREP text unchanged by the call: 0 (Curve2ds 6 -> 8)
+raw after: volume 235678
+[checkshape raw] On Shape faulty_1 :
+BRepCheck_UnorientableShape
+Shape faulty_2  on shape faulty_1 :
+BRepCheck_NotClosed
+
+Faulty shapes in variables faulty_1 to faulty_2
+[checkshape A] This shape seems to be valid
+[checkshape B] This shape seems to be valid
+result r: volume 235678
+[nbshapes r -t] Number of shapes in r
+ VERTEX    : 14
+ EDGE      : 24
+ WIRE      : 12
+ FACE      : 12
+ SHELL     : 1
+ SOLID     : 1
+ COMPSOLID : 0
+ COMPOUND  : 1
+ SHAPE     : 65
+[checkshape r] On Shape faulty_1 :
+BRepCheck_UnorientableShape
+Shape faulty_2  on shape faulty_1 :
+BRepCheck_NotClosed
+
+Faulty shapes in variables faulty_1 to faulty_2
+=== control: ALPHA 0 (arc XDirection matches B): R 17.5 ALPHA 0 BETA 0 D 3; unifysamedom r raw +b
+A volume 233485, B volume 82741.7
+[checkshape A] This shape seems to be valid
+[checkshape B] This shape seems to be valid
+raw before: volume 239257
+[nbshapes raw -t] Number of shapes in raw
+ VERTEX    : 12
+ EDGE      : 21
+ WIRE      : 11
+ FACE      : 11
+ SHELL     : 1
+ SOLID     : 1
+ COMPSOLID : 0
+ COMPOUND  : 1
+ SHAPE     : 58
+[checkshape raw] This shape seems to be valid
+[unifysamedom r raw +b] 
+raw BREP text unchanged by the call: 0 (Curve2ds 28 -> 36)
+A BREP text unchanged by the call: 1 (Curve2ds 18 -> 18)
+B BREP text unchanged by the call: 0 (Curve2ds 6 -> 8)
+raw after: volume 239257
+[checkshape raw] This shape seems to be valid
+[checkshape A] This shape seems to be valid
+[checkshape B] This shape seems to be valid
+result r: volume 239257
+[nbshapes r -t] Number of shapes in r
+ VERTEX    : 12
+ EDGE      : 21
+ WIRE      : 11
+ FACE      : 11
+ SHELL     : 1
+ SOLID     : 1
+ COMPSOLID : 0
+ COMPOUND  : 1
+ SHAPE     : 58
+[checkshape r] This shape seems to be valid
+=== control: D 0 (no overhang): R 17.5 ALPHA -30 BETA 0 D 0; unifysamedom r raw +b
+A volume 229905, B volume 76969
+[checkshape A] This shape seems to be valid
+[checkshape B] This shape seems to be valid
+raw before: volume 229905
+[nbshapes raw -t] Number of shapes in raw
+ VERTEX    : 12
+ EDGE      : 20
+ WIRE      : 10
+ FACE      : 10
+ SHELL     : 1
+ SOLID     : 1
+ COMPSOLID : 0
+ COMPOUND  : 1
+ SHAPE     : 55
+[checkshape raw] This shape seems to be valid
+[unifysamedom r raw +b] 
+raw BREP text unchanged by the call: 1 (Curve2ds 32 -> 32)
+A BREP text unchanged by the call: 1 (Curve2ds 19 -> 19)
+B BREP text unchanged by the call: 1 (Curve2ds 7 -> 7)
+raw after: volume 229905
+[checkshape raw] This shape seems to be valid
+[checkshape A] This shape seems to be valid
+[checkshape B] This shape seems to be valid
+result r: volume 229905
+[nbshapes r -t] Number of shapes in r
+ VERTEX    : 10
+ EDGE      : 15
+ WIRE      : 7
+ FACE      : 7
+ SHELL     : 1
+ SOLID     : 1
+ COMPSOLID : 0
+ COMPOUND  : 1
+ SHAPE     : 42
+[checkshape r] This shape seems to be valid
+DRAWEXE exit 0

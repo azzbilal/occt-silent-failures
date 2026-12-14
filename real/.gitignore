@@ -1,0 +1,11 @@
+data/
+runs*/
+runs_mesh/
+runs_dev/
+shrunk/
+__pycache__/
+err.txt
+runs_v2/
+runs5000/
+*.log
+runs_verify/

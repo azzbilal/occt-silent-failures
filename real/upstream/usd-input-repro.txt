@@ -1,0 +1,28 @@
+# usd_input_repro.py, 2026-12-04, cadquery-ocp 7.9.3.1.1, own geometry (round dimensions, H 80), 9 cases in one process, unfiltered (a 'raw BRepCheck after' line prints before its case's line; the 'returned shape' line after it).
+cadquery-ocp 7.9.3.1.1
+  raw BRepCheck after: {'W@ctx:NotClosed': 1, 'F:UnorientableShape': 1}
+17.5,-30,0,3,-1,1: A valid True B valid True; raw V 235677.755 valid True faces 12; after: written 84 lines, Curve2ds 29->39, raw V 235677.755 valid False, faces changed none; clean V 235677.755 valid False faces 12  <== REPRODUCES
+  returned shape is raw itself (IsEqual): True; A text changed False (valid True); B text changed True (valid True)
+  raw BRepCheck after: {'W@ctx:NotClosed': 1, 'F:UnorientableShape': 1}
+17.5,-30,0,3,1,1: A valid True B valid True; raw V 235677.755 valid True faces 12; after: written 92 lines, Curve2ds 26->36, raw V 235677.755 valid False, faces changed none; clean V 235677.755 valid False faces 12  <== REPRODUCES
+  returned shape is raw itself (IsEqual): True; A text changed False (valid True); B text changed True (valid True)
+17.5,-30,0,3,-1,n: A valid True B valid True; raw V 235677.755 valid True faces 12; after: written 0 lines, Curve2ds 29->29, raw V 235677.755 valid True, faces changed none; clean V 235677.755 valid True faces 12
+  returned shape is raw itself (IsEqual): True; A text changed False (valid True); B text changed False (valid True)
+  raw BRepCheck after: {'W@ctx:NotClosed': 1, 'F:UnorientableShape': 1}
+17.5,-30,0,3,-1,0: A valid True B valid True; raw V 235677.755 valid True faces 12; after: written 84 lines, Curve2ds 29->39, raw V 235677.755 valid False, faces changed none; clean V 235677.755 valid False faces 12  <== REPRODUCES
+  returned shape is raw itself (IsEqual): True; A text changed False (valid True); B text changed True (valid True)
+17.5,0,0,3,-1,1: A valid True B valid True; raw V 239257.187 valid True faces 11; after: written 36 lines, Curve2ds 31->39, raw V 239257.187 valid True, faces changed none; clean V 239257.187 valid True faces 11
+  returned shape is raw itself (IsEqual): True; A text changed False (valid True); B text changed True (valid True)
+  raw BRepCheck after: {'W@ctx:NotClosed': 1, 'F:UnorientableShape': 1}
+17.5,-10,0,3,-1,1: A valid True B valid True; raw V 238768.613 valid True faces 12; after: written 84 lines, Curve2ds 29->39, raw V 238768.613 valid False, faces changed none; clean V 238768.613 valid False faces 12  <== REPRODUCES
+  returned shape is raw itself (IsEqual): True; A text changed False (valid True); B text changed True (valid True)
+  raw BRepCheck after: {'W@ctx:NotClosed': 1, 'F:UnorientableShape': 1}
+17.5,-30,50,3,-1,1: A valid True B valid True; raw V 235677.755 valid True faces 12; after: written 84 lines, Curve2ds 29->39, raw V 235677.755 valid False, faces changed none; clean V 235677.755 valid False faces 12  <== REPRODUCES
+  returned shape is raw itself (IsEqual): True; A text changed False (valid True); B text changed True (valid True)
+17.5,-30,0,0,-1,1: A valid True B valid True; raw V 229905.079 valid True faces 10; after: written 0 lines, Curve2ds 37->37, raw V 229905.079 valid True, faces changed none; clean V 229905.079 valid True faces 7
+  returned shape is raw itself (IsEqual): False; A text changed False (valid True); B text changed False (valid True)
+  raw BRepCheck after: {'W@ctx:NotClosed': 1, 'F:UnorientableShape': 1}
+12,-50,0,3,-1,1: A valid True B valid True; raw V 198427.114 valid True faces 12; after: written 84 lines, Curve2ds 29->39, raw V 198427.114 valid False, faces changed none; clean V 198427.114 valid False faces 12  <== REPRODUCES
+  returned shape is raw itself (IsEqual): True; A text changed False (valid True); B text changed True (valid True)
+cases 9, built 9, reproduce 6
+rc 0

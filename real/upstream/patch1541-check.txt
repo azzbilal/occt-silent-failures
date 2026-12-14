@@ -1,0 +1,411 @@
+OCCT #1541 patch (fix_geom2dconvert_order.patch) tested on S, 2026-12-03.
+Build: OCCT master 4dbfdcc448c0b3e565488afcd626c84483172db9 Wed Nov 11 20:45:30, Ubuntu 24.04 container, gcc, Release, all modules.
+Order: unpatched build (base), patch applied (git apply --ignore-whitespace; CRLF download) and rebuilt (patched),
+patch reverted and rebuilt (reverted). DRAW batch mode under xvfb-run.
+
+===== usd_concat_check.tcl on S, build base
+DRAW is running in batch mode
+OCCT Open CASCADE Technology 8.1.0.dev1-4dbfdcc4
+[restore usd_concat_S.brep S] S
+RESULT S: volume 34721.8
+[checkshape S] This shape seems to be valid
+[maxtolerance S] ## Tolerances on the shape S  (nbFaces:8  nbEdges:19 nbVtx:13)
+    Face   : Min 1.00000e-07    Max  1.00000e-07 
+    Edge   : Min 1.00000e-07    Max  1.91228e-07 
+    Vertex : Min 1.00000e-07    Max  2.00001e-07
+[bopcheck S] This shape seems to be OK.
+[restore usd_concat_S.brep S] S
+[unifysamedom r S +b] 
+RESULT edges faces concat (CadQuery clean): volume 194957
+[checkshape r] On Shape faulty_1 :
+BRepCheck_SelfIntersectingWire
+On Shape faulty_2 :
+BRepCheck_UnorientableShape
+Shape faulty_1  on shape faulty_2 :
+BRepCheck_SelfIntersectingWire
+Shape faulty_3  on shape faulty_2 :
+BRepCheck_NoCurveOnSurface
+On Shape faulty_4 :
+BRepCheck_UnorientableShape
+Shape faulty_5  on shape faulty_4 :
+BRepCheck_NotClosed
+On Shape faulty_6 :
+BRepCheck_SelfIntersectingWire
+On Shape faulty_7 :
+BRepCheck_UnorientableShape
+Shape faulty_6  on shape faulty_7 :
+BRepCheck_SelfIntersectingWire
+Shape faulty_8  on shape faulty_7 :
+BRepCheck_NoCurveOnSurface
+Shape faulty_9  on shape faulty_7 :
+BRepCheck_NoCurveOnSurface
+Faulty shapes in variables faulty_1 to faulty_9
+[maxtolerance r] ## Tolerances on the shape r  (nbFaces:6  nbEdges:14 nbVtx:10)
+    Face   : Min 1.00000e-07    Max  1.00000e-07 
+    Edge   : Min 1.00000e-07    Max  1.52084e-04 
+    Vertex : Min 1.00000e-07    Max  2.44141e+96
+[restore usd_concat_S.brep S] S
+[unifysamedom r S +b +i] 
+RESULT edges faces concat, internal edges allowed: volume 194957
+[checkshape r] On Shape faulty_1 :
+BRepCheck_SelfIntersectingWire
+On Shape faulty_2 :
+BRepCheck_UnorientableShape
+Shape faulty_1  on shape faulty_2 :
+BRepCheck_SelfIntersectingWire
+Shape faulty_3  on shape faulty_2 :
+BRepCheck_NoCurveOnSurface
+On Shape faulty_4 :
+BRepCheck_UnorientableShape
+Shape faulty_5  on shape faulty_4 :
+BRepCheck_NotClosed
+On Shape faulty_6 :
+BRepCheck_SelfIntersectingWire
+On Shape faulty_7 :
+BRepCheck_UnorientableShape
+Shape faulty_6  on shape faulty_7 :
+BRepCheck_SelfIntersectingWire
+Shape faulty_8  on shape faulty_7 :
+BRepCheck_NoCurveOnSurface
+Shape faulty_9  on shape faulty_7 :
+BRepCheck_NoCurveOnSurface
+Faulty shapes in variables faulty_1 to faulty_9
+[maxtolerance r] ## Tolerances on the shape r  (nbFaces:6  nbEdges:14 nbVtx:10)
+    Face   : Min 1.00000e-07    Max  1.00000e-07 
+    Edge   : Min 1.00000e-07    Max  1.52084e-04 
+    Vertex : Min 1.00000e-07    Max  2.44141e+96
+[restore usd_concat_S.brep S] S
+[unifysamedom r S -e +b] 
+RESULT faces concat, no edges: volume 30779.7
+[checkshape r] This shape seems to be valid
+[maxtolerance r] ## Tolerances on the shape r  (nbFaces:6  nbEdges:17 nbVtx:13)
+    Face   : Min 1.00000e-07    Max  1.00000e-07 
+    Edge   : Min 1.00000e-07    Max  1.91228e-07 
+    Vertex : Min 1.00000e-07    Max  2.00001e-07
+[restore usd_concat_S.brep S] S
+[unifysamedom r S ] 
+RESULT edges faces, no concat (DRAW default): volume 34721.8
+[checkshape r] This shape seems to be valid
+[maxtolerance r] ## Tolerances on the shape r  (nbFaces:6  nbEdges:17 nbVtx:13)
+    Face   : Min 1.00000e-07    Max  1.00000e-07 
+    Edge   : Min 1.00000e-07    Max  1.91228e-07 
+    Vertex : Min 1.00000e-07    Max  2.00001e-07
+[restore usd_concat_S.brep S] S
+[tcopy S Sc] Sc
+[unifysamedom rc Sc +b] 
+RESULT tcopy (geometry copied), then +b: volume 34721.8
+[checkshape rc] This shape seems to be valid
+[maxtolerance rc] ## Tolerances on the shape rc  (nbFaces:6  nbEdges:14 nbVtx:10)
+    Face   : Min 1.00000e-07    Max  1.00000e-07 
+    Edge   : Min 1.00000e-07    Max  1.52230e-04 
+    Vertex : Min 1.00000e-07    Max  1.52230e-04
+[restore usd_concat_S.brep S] S
+[tcopy -n S Sn] Sn
+[unifysamedom rn Sn +b] 
+RESULT tcopy -n (geometry shared), then +b: volume 194957
+[checkshape rn] On Shape faulty_1 :
+BRepCheck_SelfIntersectingWire
+On Shape faulty_2 :
+BRepCheck_UnorientableShape
+Shape faulty_1  on shape faulty_2 :
+BRepCheck_SelfIntersectingWire
+Shape faulty_3  on shape faulty_2 :
+BRepCheck_NoCurveOnSurface
+On Shape faulty_4 :
+BRepCheck_UnorientableShape
+Shape faulty_5  on shape faulty_4 :
+BRepCheck_NotClosed
+On Shape faulty_6 :
+BRepCheck_SelfIntersectingWire
+On Shape faulty_7 :
+BRepCheck_UnorientableShape
+Shape faulty_6  on shape faulty_7 :
+BRepCheck_SelfIntersectingWire
+Shape faulty_8  on shape faulty_7 :
+BRepCheck_NoCurveOnSurface
+Shape faulty_9  on shape faulty_7 :
+BRepCheck_NoCurveOnSurface
+Faulty shapes in variables faulty_1 to faulty_9
+[maxtolerance rn] ## Tolerances on the shape rn  (nbFaces:6  nbEdges:14 nbVtx:10)
+    Face   : Min 1.00000e-07    Max  1.00000e-07 
+    Edge   : Min 1.00000e-07    Max  1.52084e-04 
+    Vertex : Min 1.00000e-07    Max  2.44141e+96
+
+===== usd_concat_check.tcl on S, build patched
+DRAW is running in batch mode
+OCCT Open CASCADE Technology 8.1.0.dev1-4dbfdcc4
+[restore usd_concat_S.brep S] S
+RESULT S: volume 34721.8
+[checkshape S] This shape seems to be valid
+[maxtolerance S] ## Tolerances on the shape S  (nbFaces:8  nbEdges:19 nbVtx:13)
+    Face   : Min 1.00000e-07    Max  1.00000e-07 
+    Edge   : Min 1.00000e-07    Max  1.91228e-07 
+    Vertex : Min 1.00000e-07    Max  2.00001e-07
+[bopcheck S] This shape seems to be OK.
+[restore usd_concat_S.brep S] S
+[unifysamedom r S +b] 
+RESULT edges faces concat (CadQuery clean): volume 194957
+[checkshape r] On Shape faulty_1 :
+BRepCheck_SelfIntersectingWire
+On Shape faulty_2 :
+BRepCheck_UnorientableShape
+Shape faulty_1  on shape faulty_2 :
+BRepCheck_SelfIntersectingWire
+Shape faulty_3  on shape faulty_2 :
+BRepCheck_NoCurveOnSurface
+On Shape faulty_4 :
+BRepCheck_UnorientableShape
+Shape faulty_5  on shape faulty_4 :
+BRepCheck_NotClosed
+On Shape faulty_6 :
+BRepCheck_SelfIntersectingWire
+On Shape faulty_7 :
+BRepCheck_UnorientableShape
+Shape faulty_6  on shape faulty_7 :
+BRepCheck_SelfIntersectingWire
+Shape faulty_8  on shape faulty_7 :
+BRepCheck_NoCurveOnSurface
+Shape faulty_9  on shape faulty_7 :
+BRepCheck_NoCurveOnSurface
+Faulty shapes in variables faulty_1 to faulty_9
+[maxtolerance r] ## Tolerances on the shape r  (nbFaces:6  nbEdges:14 nbVtx:10)
+    Face   : Min 1.00000e-07    Max  1.00000e-07 
+    Edge   : Min 1.00000e-07    Max  1.52084e-04 
+    Vertex : Min 1.00000e-07    Max  2.44141e+96
+[restore usd_concat_S.brep S] S
+[unifysamedom r S +b +i] 
+RESULT edges faces concat, internal edges allowed: volume 194957
+[checkshape r] On Shape faulty_1 :
+BRepCheck_SelfIntersectingWire
+On Shape faulty_2 :
+BRepCheck_UnorientableShape
+Shape faulty_1  on shape faulty_2 :
+BRepCheck_SelfIntersectingWire
+Shape faulty_3  on shape faulty_2 :
+BRepCheck_NoCurveOnSurface
+On Shape faulty_4 :
+BRepCheck_UnorientableShape
+Shape faulty_5  on shape faulty_4 :
+BRepCheck_NotClosed
+On Shape faulty_6 :
+BRepCheck_SelfIntersectingWire
+On Shape faulty_7 :
+BRepCheck_UnorientableShape
+Shape faulty_6  on shape faulty_7 :
+BRepCheck_SelfIntersectingWire
+Shape faulty_8  on shape faulty_7 :
+BRepCheck_NoCurveOnSurface
+Shape faulty_9  on shape faulty_7 :
+BRepCheck_NoCurveOnSurface
+Faulty shapes in variables faulty_1 to faulty_9
+[maxtolerance r] ## Tolerances on the shape r  (nbFaces:6  nbEdges:14 nbVtx:10)
+    Face   : Min 1.00000e-07    Max  1.00000e-07 
+    Edge   : Min 1.00000e-07    Max  1.52084e-04 
+    Vertex : Min 1.00000e-07    Max  2.44141e+96
+[restore usd_concat_S.brep S] S
+[unifysamedom r S -e +b] 
+RESULT faces concat, no edges: volume 30779.7
+[checkshape r] This shape seems to be valid
+[maxtolerance r] ## Tolerances on the shape r  (nbFaces:6  nbEdges:17 nbVtx:13)
+    Face   : Min 1.00000e-07    Max  1.00000e-07 
+    Edge   : Min 1.00000e-07    Max  1.91228e-07 
+    Vertex : Min 1.00000e-07    Max  2.00001e-07
+[restore usd_concat_S.brep S] S
+[unifysamedom r S ] 
+RESULT edges faces, no concat (DRAW default): volume 34721.8
+[checkshape r] This shape seems to be valid
+[maxtolerance r] ## Tolerances on the shape r  (nbFaces:6  nbEdges:17 nbVtx:13)
+    Face   : Min 1.00000e-07    Max  1.00000e-07 
+    Edge   : Min 1.00000e-07    Max  1.91228e-07 
+    Vertex : Min 1.00000e-07    Max  2.00001e-07
+[restore usd_concat_S.brep S] S
+[tcopy S Sc] Sc
+[unifysamedom rc Sc +b] 
+RESULT tcopy (geometry copied), then +b: volume 34721.8
+[checkshape rc] This shape seems to be valid
+[maxtolerance rc] ## Tolerances on the shape rc  (nbFaces:6  nbEdges:14 nbVtx:10)
+    Face   : Min 1.00000e-07    Max  1.00000e-07 
+    Edge   : Min 1.00000e-07    Max  1.52230e-04 
+    Vertex : Min 1.00000e-07    Max  1.52230e-04
+[restore usd_concat_S.brep S] S
+[tcopy -n S Sn] Sn
+[unifysamedom rn Sn +b] 
+RESULT tcopy -n (geometry shared), then +b: volume 194957
+[checkshape rn] On Shape faulty_1 :
+BRepCheck_SelfIntersectingWire
+On Shape faulty_2 :
+BRepCheck_UnorientableShape
+Shape faulty_1  on shape faulty_2 :
+BRepCheck_SelfIntersectingWire
+Shape faulty_3  on shape faulty_2 :
+BRepCheck_NoCurveOnSurface
+On Shape faulty_4 :
+BRepCheck_UnorientableShape
+Shape faulty_5  on shape faulty_4 :
+BRepCheck_NotClosed
+On Shape faulty_6 :
+BRepCheck_SelfIntersectingWire
+On Shape faulty_7 :
+BRepCheck_UnorientableShape
+Shape faulty_6  on shape faulty_7 :
+BRepCheck_SelfIntersectingWire
+Shape faulty_8  on shape faulty_7 :
+BRepCheck_NoCurveOnSurface
+Shape faulty_9  on shape faulty_7 :
+BRepCheck_NoCurveOnSurface
+Faulty shapes in variables faulty_1 to faulty_9
+[maxtolerance rn] ## Tolerances on the shape rn  (nbFaces:6  nbEdges:14 nbVtx:10)
+    Face   : Min 1.00000e-07    Max  1.00000e-07 
+    Edge   : Min 1.00000e-07    Max  1.52084e-04 
+    Vertex : Min 1.00000e-07    Max  2.44141e+96
+
+===== usd_concat_check.tcl on S, build reverted
+DRAW is running in batch mode
+OCCT Open CASCADE Technology 8.1.0.dev1-4dbfdcc4
+[restore usd_concat_S.brep S] S
+RESULT S: volume 34721.8
+[checkshape S] This shape seems to be valid
+[maxtolerance S] ## Tolerances on the shape S  (nbFaces:8  nbEdges:19 nbVtx:13)
+    Face   : Min 1.00000e-07    Max  1.00000e-07 
+    Edge   : Min 1.00000e-07    Max  1.91228e-07 
+    Vertex : Min 1.00000e-07    Max  2.00001e-07
+[bopcheck S] This shape seems to be OK.
+[restore usd_concat_S.brep S] S
+[unifysamedom r S +b] 
+RESULT edges faces concat (CadQuery clean): volume 194957
+[checkshape r] On Shape faulty_1 :
+BRepCheck_SelfIntersectingWire
+On Shape faulty_2 :
+BRepCheck_UnorientableShape
+Shape faulty_1  on shape faulty_2 :
+BRepCheck_SelfIntersectingWire
+Shape faulty_3  on shape faulty_2 :
+BRepCheck_NoCurveOnSurface
+On Shape faulty_4 :
+BRepCheck_UnorientableShape
+Shape faulty_5  on shape faulty_4 :
+BRepCheck_NotClosed
+On Shape faulty_6 :
+BRepCheck_SelfIntersectingWire
+On Shape faulty_7 :
+BRepCheck_UnorientableShape
+Shape faulty_6  on shape faulty_7 :
+BRepCheck_SelfIntersectingWire
+Shape faulty_8  on shape faulty_7 :
+BRepCheck_NoCurveOnSurface
+Shape faulty_9  on shape faulty_7 :
+BRepCheck_NoCurveOnSurface
+Faulty shapes in variables faulty_1 to faulty_9
+[maxtolerance r] ## Tolerances on the shape r  (nbFaces:6  nbEdges:14 nbVtx:10)
+    Face   : Min 1.00000e-07    Max  1.00000e-07 
+    Edge   : Min 1.00000e-07    Max  1.52084e-04 
+    Vertex : Min 1.00000e-07    Max  2.44141e+96
+[restore usd_concat_S.brep S] S
+[unifysamedom r S +b +i] 
+RESULT edges faces concat, internal edges allowed: volume 194957
+[checkshape r] On Shape faulty_1 :
+BRepCheck_SelfIntersectingWire
+On Shape faulty_2 :
+BRepCheck_UnorientableShape
+Shape faulty_1  on shape faulty_2 :
+BRepCheck_SelfIntersectingWire
+Shape faulty_3  on shape faulty_2 :
+BRepCheck_NoCurveOnSurface
+On Shape faulty_4 :
+BRepCheck_UnorientableShape
+Shape faulty_5  on shape faulty_4 :
+BRepCheck_NotClosed
+On Shape faulty_6 :
+BRepCheck_SelfIntersectingWire
+On Shape faulty_7 :
+BRepCheck_UnorientableShape
+Shape faulty_6  on shape faulty_7 :
+BRepCheck_SelfIntersectingWire
+Shape faulty_8  on shape faulty_7 :
+BRepCheck_NoCurveOnSurface
+Shape faulty_9  on shape faulty_7 :
+BRepCheck_NoCurveOnSurface
+Faulty shapes in variables faulty_1 to faulty_9
+[maxtolerance r] ## Tolerances on the shape r  (nbFaces:6  nbEdges:14 nbVtx:10)
+    Face   : Min 1.00000e-07    Max  1.00000e-07 
+    Edge   : Min 1.00000e-07    Max  1.52084e-04 
+    Vertex : Min 1.00000e-07    Max  2.44141e+96
+[restore usd_concat_S.brep S] S
+[unifysamedom r S -e +b] 
+RESULT faces concat, no edges: volume 30779.7
+[checkshape r] This shape seems to be valid
+[maxtolerance r] ## Tolerances on the shape r  (nbFaces:6  nbEdges:17 nbVtx:13)
+    Face   : Min 1.00000e-07    Max  1.00000e-07 
+    Edge   : Min 1.00000e-07    Max  1.91228e-07 
+    Vertex : Min 1.00000e-07    Max  2.00001e-07
+[restore usd_concat_S.brep S] S
+[unifysamedom r S ] 
+RESULT edges faces, no concat (DRAW default): volume 34721.8
+[checkshape r] This shape seems to be valid
+[maxtolerance r] ## Tolerances on the shape r  (nbFaces:6  nbEdges:17 nbVtx:13)
+    Face   : Min 1.00000e-07    Max  1.00000e-07 
+    Edge   : Min 1.00000e-07    Max  1.91228e-07 
+    Vertex : Min 1.00000e-07    Max  2.00001e-07
+[restore usd_concat_S.brep S] S
+[tcopy S Sc] Sc
+[unifysamedom rc Sc +b] 
+RESULT tcopy (geometry copied), then +b: volume 34721.8
+[checkshape rc] This shape seems to be valid
+[maxtolerance rc] ## Tolerances on the shape rc  (nbFaces:6  nbEdges:14 nbVtx:10)
+    Face   : Min 1.00000e-07    Max  1.00000e-07 
+    Edge   : Min 1.00000e-07    Max  1.52230e-04 
+    Vertex : Min 1.00000e-07    Max  1.52230e-04
+[restore usd_concat_S.brep S] S
+[tcopy -n S Sn] Sn
+[unifysamedom rn Sn +b] 
+RESULT tcopy -n (geometry shared), then +b: volume 194957
+[checkshape rn] On Shape faulty_1 :
+BRepCheck_SelfIntersectingWire
+On Shape faulty_2 :
+BRepCheck_UnorientableShape
+Shape faulty_1  on shape faulty_2 :
+BRepCheck_SelfIntersectingWire
+Shape faulty_3  on shape faulty_2 :
+BRepCheck_NoCurveOnSurface
+On Shape faulty_4 :
+BRepCheck_UnorientableShape
+Shape faulty_5  on shape faulty_4 :
+BRepCheck_NotClosed
+On Shape faulty_6 :
+BRepCheck_SelfIntersectingWire
+On Shape faulty_7 :
+BRepCheck_UnorientableShape
+Shape faulty_6  on shape faulty_7 :
+BRepCheck_SelfIntersectingWire
+Shape faulty_8  on shape faulty_7 :
+BRepCheck_NoCurveOnSurface
+Shape faulty_9  on shape faulty_7 :
+BRepCheck_NoCurveOnSurface
+Faulty shapes in variables faulty_1 to faulty_9
+[maxtolerance rn] ## Tolerances on the shape rn  (nbFaces:6  nbEdges:14 nbVtx:10)
+    Face   : Min 1.00000e-07    Max  1.00000e-07 
+    Edge   : Min 1.00000e-07    Max  1.52084e-04 
+    Vertex : Min 1.00000e-07    Max  2.44141e+96
+
+===== #1541's own case (its cut_valid.brep, not included here): unifysamedom u c +b, build patched
+OCCT Open CASCADE Technology 8.1.0.dev1-4dbfdcc4
+This shape seems to be valid
+c volume 0.983641
+u: This shape seems to be valid
+u volume 0.983641
+
+===== #1541's own case (its cut_valid.brep, not included here): unifysamedom u c +b, build reverted
+OCCT Open CASCADE Technology 8.1.0.dev1-4dbfdcc4
+This shape seems to be valid
+c volume 0.983641
+u: On Shape faulty_1 :
+BRepCheck_UnorientableShape
+Shape faulty_2  on shape faulty_1 :
+BRepCheck_NotClosed
+On Shape faulty_3 :
+BRepCheck_NotConnected
+Shape faulty_3  on shape faulty_4 :
+BRepCheck_NotConnected
+Faulty shapes in variables faulty_1 to faulty_4 
+u volume 0.954254
+

@@ -1,0 +1,4 @@
+# L15: shell loops read these; keep LF on every checkout
+sample.txt text eol=lf
+*.sh text eol=lf
+sample5000.txt text eol=lf

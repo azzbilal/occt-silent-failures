@@ -1,0 +1,31 @@
+# i1747_input_check.py, 2026-12-04: OCCT #1747's example (public C++ sample, ported), input before/after diff. 7.9.3 (fresh, reuse) then 8.0.1 (fresh). Unfiltered.
+cadquery-ocp 7.9.3.1.1 | mode fresh
+leaning +X:
+  edges 1 faces 1: fused before valid True; fused text written 52 lines (Curve2ds 52->60), fused after valid True V 175236.853; result valid False V 175235.561 IsEqual fused False; tube1 written 0 valid True; tube2 written 0 valid True
+  edges 0 faces 1: fused before valid True; fused text written 52 lines (Curve2ds 52->60), fused after valid True V 175236.853; result valid True V 175236.950 IsEqual fused False; tube1 written 0 valid True; tube2 written 0 valid True
+  edges 1 faces 0: fused before valid True; fused text written 0 lines (Curve2ds 52->52), fused after valid True V 175236.853; result valid True V 175236.853 IsEqual fused True; tube1 written 0 valid True; tube2 written 0 valid True
+leaning -X:
+  edges 1 faces 1: fused before valid True; fused text written 78 lines (Curve2ds 52->60), fused after valid True V 175236.853; result valid False V 175235.561 IsEqual fused False; tube1 written 0 valid True; tube2 written 0 valid True
+  edges 0 faces 1: fused before valid True; fused text written 78 lines (Curve2ds 52->60), fused after valid True V 175236.853; result valid True V 175236.950 IsEqual fused False; tube1 written 0 valid True; tube2 written 0 valid True
+  edges 1 faces 0: fused before valid True; fused text written 0 lines (Curve2ds 52->52), fused after valid True V 175236.853; result valid True V 175236.853 IsEqual fused True; tube1 written 0 valid True; tube2 written 0 valid True
+rc 0
+cadquery-ocp 7.9.3.1.1 | mode reuse
+leaning +X:
+  edges 1 faces 1: fused before valid True; fused text written 52 lines (Curve2ds 52->60), fused after valid True V 175236.853; result valid False V 175235.561 IsEqual fused False; tube1 written 0 valid True; tube2 written 0 valid True
+  edges 0 faces 1: fused before valid True; fused text written 66 lines (Curve2ds 60->68), fused after valid True V 175236.853; result valid True V 175236.950 IsEqual fused False; tube1 written 0 valid True; tube2 written 0 valid True
+  edges 1 faces 0: fused before valid True; fused text written 0 lines (Curve2ds 68->68), fused after valid True V 175236.853; result valid True V 175236.853 IsEqual fused True; tube1 written 0 valid True; tube2 written 0 valid True
+leaning -X:
+  edges 1 faces 1: fused before valid True; fused text written 78 lines (Curve2ds 52->60), fused after valid True V 175236.853; result valid False V 175235.561 IsEqual fused False; tube1 written 0 valid True; tube2 written 0 valid True
+  edges 0 faces 1: fused before valid True; fused text written 92 lines (Curve2ds 60->68), fused after valid True V 175236.853; result valid True V 175236.950 IsEqual fused False; tube1 written 0 valid True; tube2 written 0 valid True
+  edges 1 faces 0: fused before valid True; fused text written 0 lines (Curve2ds 68->68), fused after valid True V 175236.853; result valid True V 175236.853 IsEqual fused True; tube1 written 0 valid True; tube2 written 0 valid True
+rc 0
+cadquery-ocp 8.0.1.1.0 | mode fresh
+leaning +X:
+  edges 1 faces 1: fused before valid True; fused text written 52 lines (Curve2ds 52->60), fused after valid True V 175236.853; result valid False V 175235.561 IsEqual fused False; tube1 written 0 valid True; tube2 written 0 valid True
+  edges 0 faces 1: fused before valid True; fused text written 52 lines (Curve2ds 52->60), fused after valid True V 175236.853; result valid True V 175236.950 IsEqual fused False; tube1 written 0 valid True; tube2 written 0 valid True
+  edges 1 faces 0: fused before valid True; fused text written 0 lines (Curve2ds 52->52), fused after valid True V 175236.853; result valid True V 175236.853 IsEqual fused True; tube1 written 0 valid True; tube2 written 0 valid True
+leaning -X:
+  edges 1 faces 1: fused before valid True; fused text written 78 lines (Curve2ds 52->60), fused after valid True V 175236.853; result valid False V 175235.561 IsEqual fused False; tube1 written 0 valid True; tube2 written 0 valid True
+  edges 0 faces 1: fused before valid True; fused text written 78 lines (Curve2ds 52->60), fused after valid True V 175236.853; result valid True V 175236.950 IsEqual fused False; tube1 written 0 valid True; tube2 written 0 valid True
+  edges 1 faces 0: fused before valid True; fused text written 0 lines (Curve2ds 52->52), fused after valid True V 175236.853; result valid True V 175236.853 IsEqual fused True; tube1 written 0 valid True; tube2 written 0 valid True
+rc 0
